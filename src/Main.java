@@ -15,7 +15,7 @@ public class Main {
                 LocalTime.of(10, 30),
                 "nicht angegeben",
                 "Abholung",
-                "neu");
+                Status.OFFEN);
         Verlustmeldung verlustmeldung = new Verlustmeldung(
                 nutzer,
                 "V-001",
@@ -26,14 +26,29 @@ public class Main {
                 1.0,
                 "silber",
                 "Schlüssel",
-                "offen");
+                Status.OFFEN);
 
-        fundmeldung.statusÄndern("zur Abholung bereit");
-        verlustmeldung.statusÄndern("in Prüfung");
+        fundmeldung.statusÄndern(Status.MOEGLICHER_TREFFER);
+        verlustmeldung.statusÄndern(Status.OFFEN);
+
+        Matching matching = new Matching(1, true, true, 100.0);
+        matching.berechnen();
+        Treffer treffer = new Treffer(1001, 100, TrefferStatus.MOEGLICH);
+        treffer.bestaetigen();
+        Uebergabe uebergabe = new Uebergabe(
+                UebergabeArt.FUNDBUERO,
+                "26.11.2026",
+                null,
+                nutzer,
+                treffer);
+        uebergabe.bestaetigen();
 
         System.out.println("Fundmeldung " + fundmeldung.getFundnummer()
                 + " beschreibt Fundsache: " + fundsache.getGegenstandsart());
         System.out.println("Fundmeldung-Status: " + fundmeldung.getStatus());
         System.out.println("Verlustmeldung-Status: " + verlustmeldung.getStatus());
+        System.out.println("Matching-Übereinstimmung: " + matching.getMatchUebereinstimmung());
+        System.out.println("Treffer-Status: " + treffer.getStatus());
+        System.out.println("Übergabeart: " + uebergabe.getArt());
     }
 }

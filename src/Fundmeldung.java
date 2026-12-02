@@ -8,7 +8,7 @@ public class Fundmeldung {
     private LocalTime fundzeit;
     private String wertauswahl;
     private String übergabewunsch;
-    private String status;
+    private Status status;
     private final Nutzer nutzer;
     private final Fundsache fundsache;
 
@@ -21,7 +21,7 @@ public class Fundmeldung {
             LocalTime fundzeit,
             String wertauswahl,
             String übergabewunsch,
-            String status) {
+            Status status) {
         this.nutzer = nutzer;
         this.fundsache = fundsache;
         this.fundort = fundort;
@@ -39,7 +39,7 @@ public class Fundmeldung {
         throw new UnsupportedOperationException("Noch nicht umgesetzt");
     }
 
-    public void statusÄndern(String status) {
+    public void statusÄndern(Status status) {
         this.status = status;
     }
 
@@ -47,7 +47,7 @@ public class Fundmeldung {
         return fundnummer;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 }
