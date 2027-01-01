@@ -7,7 +7,7 @@ public class Verlustmeldung {
     private double wert;
     private String farbe;
     private String gegenstandsart;
-    private String status;
+    private Status status;
     private final Nutzer nutzer;
 
     public Verlustmeldung(
@@ -20,7 +20,7 @@ public class Verlustmeldung {
             double wert,
             String farbe,
             String gegenstandsart,
-            String status) {
+            Status status) {
         this.nutzer = nutzer;
         this.verlustnummer = verlustnummer;
         this.verlustorte = verlustorte;
@@ -39,11 +39,11 @@ public class Verlustmeldung {
         throw new UnsupportedOperationException("Noch nicht umgesetzt");
     }
 
-    public void statusÄndern(String status) {
+    public void statusÄndern(Status status) {
         this.status = status;
     }
 
-    public String getStatus() {
+    public Status getStatus() {
         return status;
     }
 }
